@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>5G Network Digital Twin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body id="dashboardBody">
+  <header>
+    <h1>📡 5G Network Vertical Digital Twin</h1>
+    <p>Open5GS + UERANSIM Live Monitoring</p>
+  </header>
+
+  <section class="control-panel">
+    <div class="mode-toggles">
+      <button id="btnBaseline" class="btn active">Record Baseline (No QoS)</button>
+      <button id="btnOptimized" class="btn">Record Optimized (With QoS)</button>
+    </div>
+    <div class="fault-toggles">
+      <button id="btnFail" class="btn btn-danger">Simulate Failure</button>
+      <button id="btnReset" class="btn btn-success">Reset Network</button>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h2>Connected UEs</h2>
+      <p id="ueCount">0</p>
+    </div>
+
+    <div class="card">
+      <h2>Throughput (Mbps)</h2>
+      <p id="throughput">N/A</p>
+    </div>
+
+    <div class="card">
+      <h2>Latency (ms)</h2>
+      <p id="latency">0</p>
+    </div>
+
+    <div class="card status">
+      <h2>Core Status</h2>
+      <p id="coreStatus">UNKNOWN</p>
+    </div>
+  </section>
+
+  <div id="alertBox" class="alert-container hidden">
+    <span id="alertMessage"></span>
+  </div>
+<section class="comparison-table card">
+    <h2>Performance Analysis</h2>
+    <table>
+        <tr>
+            <th>Metric</th>
+            <th>Standard (No QoS)</th>
+            <th>Optimized (QoS)</th>
+            <th>Improvement</th>
+        </tr>
+        <tr>
+            <td>Avg Latency</td>
+            <td><span id="tableAvgWithout">0</span> ms</td>
+            <td><span id="tableAvgWith">0</span> ms</td>
+            <td id="latencyImp" style="color: #22c55e; font-weight: bold;">0%</td>
+        </tr>
+    </table>
+    <button id="btnClear" class="btn btn-danger" style="margin-top: 15px;">Clear History</button>
+</section>
+  <section class="charts">
+    <div class="chart-container">
+      <h3>Throughput/Latency Comparison</h3>
+      <canvas id="throughputChart"></canvas>
+    </div>
+    <div class="chart-container">
+      <h3>UE Connection History</h3>
+      <canvas id="ueChart"></canvas>
+    </div>
+  </section>
+
+  <footer>
+    <p>Digital Twin powered by Open5GS | Mode: <span id="currentModeDisplay">Without_Open5GS</span></p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
